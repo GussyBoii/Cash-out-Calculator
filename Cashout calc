@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Should I Cash Out?</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  padding: 40px;
+  background: #111;
+  color: white;
+}
+
+input, button {
+  padding: 10px;
+  margin: 10px;
+  font-size: 16px;
+}
+
+.result {
+  font-size: 24px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎰 Gambling Profit Calculator</h1>
+<p>Find out if you should stop gambling while ahead.</p>
+
+<input id="start" placeholder="Starting Balance ($)">
+<br>
+
+<input id="current" placeholder="Current Balance ($)">
+<br>
+
+<input id="edge" placeholder="House Edge % (ex: 1)">
+<br>
+
+<button onclick="calculate()">Should I Stop?</button>
+
+<div class="result" id="result"></div>
+
+<script>
+
+function calculate() {
+
+let start = parseFloat(document.getElementById("start").value);
+let current = parseFloat(document.getElementById("current").value);
+let edge = parseFloat(document.getElementById("edge").value) / 100;
+
+let profit = current - start;
+
+if (profit <= 0) {
+document.getElementById("result").innerHTML =
+"⚠️ You are losing. Statistically continuing makes it worse.";
+return;
+}
+
+let expectedLoss = current * edge;
+
+if (profit > expectedLoss * 5) {
+document.getElementById("result").innerHTML =
+"🟢 Strongly consider CASHING OUT. You're well ahead of expectation.";
+}
+else {
+document.getElementById("result").innerHTML =
+"🟡 Risk increasing. You may want to stop soon.";
+}
+
+}
+
+</script>
+
+</body>
+</html>
